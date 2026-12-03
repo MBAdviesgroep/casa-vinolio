@@ -15,5 +15,5 @@ Statische site zonder buildstap. Vercel: Framework Preset **Other**, Output Dire
 
 ## Let op
 
-- Sfeerfoto's komen van Villa Gufo, Ostuni. Controleer het gebruiksrecht.
+- Sfeerfoto's: Villa Gufo, Ostuni (met toestemming).
 - De 18+-vraag is geen leeftijdsverificatie; bij verkoop en overdracht van alcohol gelden aanvullende wettelijke eisen.
