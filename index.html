@@ -1,65 +1,529 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#21382e">
-<meta name="description" content="CASA VINOLIO — Italiaanse olijfolie, wijn en delicatessen, persoonlijk geselecteerd door Juup.">
-<title>CASA VINOLIO | Wijn, olijfolie & delicatessen</title>
-<link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F2410">
+<title>Casa Vinolio · Olijfolie, wijn en limoncello uit Puglia</title>
+<meta name="description" content="Extra vergine olijfolie van eigen bomen bij Ostuni, met wijn en limoncello uit Puglia. Op bestelling op Texel en in Den Helder.">
+<meta property="og:title" content="Casa Vinolio · Vers van de pers, van Ostuni naar Texel">
+<meta property="og:description" content="Extra vergine olijfolie van eigen bomen in Puglia, met wijn en limoncello uit dezelfde streek.">
+<meta property="og:image" content="assets/hero-pour.jpg">
+<link rel="icon" href="assets/embleem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <div class="gate-card">
-    <div class="gate-mark">CASA VINOLIO</div>
-    <div class="age-circle">18+</div>
-    <h1 id="gate-title">Ben je 18 jaar of ouder?</h1>
-    <p>CASA VINOLIO biedt ook Italiaanse wijn aan. Daarom vragen we je leeftijd voordat je verdergaat.</p>
-    <div class="gate-buttons"><button type="button" id="accept">Ja, ik ben 18 jaar of ouder</button><button class="secondary" type="button" id="reject">Nee, ik ben jonger dan 18</button></div>
-    <p class="gate-foot">NIX18 — geen alcohol onder de 18.</p>
-    <p id="denied" hidden>Je kunt deze website niet bekijken zolang je jonger bent dan 18.</p>
-  </div>
+<div class="cv-root" style="min-height: 100vh; display: flex; flex-direction: column; background: #F5EFE2; color: #1F2410; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.65">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(245,239,226,.94); backdrop-filter: blur(14px); padding: 0 clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(31,36,16,.12)">
+<div class="cv-header-row" style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px">
+<button class="cv-brand" data-go="home" aria-label="Casa Vinolio, naar de homepage" style="display: flex; align-items: center; gap: 12px; padding: 14px 0">
+<img class="cv-brand-img" src="assets/embleem.png" alt="" style="width: 50px; height: 50px; object-fit: contain">
+<span class="cv-brand-name" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #3A4317">Casa Vinolio</span>
+</button>
+<nav class="cv-tabs" aria-label="Hoofdnavigatie" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 34px; font-size: 15px; font-weight: 500">
+<button class="cv-ul" data-go="home" data-tab="home" style="padding: 30px 0">Home</button>
+<button class="cv-ul" data-go="assortiment" data-tab="assortiment" style="padding: 30px 0">Assortiment</button>
+<button class="cv-ul" data-go="verhaal" data-tab="verhaal" style="padding: 30px 0">Het verhaal</button>
+<button class="cv-ul" data-go="bestellen" data-tab="bestellen" style="padding: 30px 0">Bestellen</button>
+<button class="cv-ul" data-go="contact" data-tab="contact" style="padding: 30px 0">Contact</button>
+</nav>
+<div class="cv-header-cta" style="display: flex; align-items: center; gap: 10px">
+<button class="cv-pill cv-pill-ink" data-go="contact" aria-label="Mijn lijst bekijken" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 0 18px; border-radius: 999px; border: 1px solid #1F2410; font-size: 15px; font-weight: 500">Mijn lijst<span style="min-width: 30px; height: 30px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #1F2410; color: #F5EFE2; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600"><span data-bind="listCount">0</span></span></button>
+<a class="cv-pill cv-pill-wine" href="https://wa.me/31682670111?text=Hallo%20Casa%20Vinolio%2C%20ik%20wil%20graag%20iets%20bestellen." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 6px 0 22px; border-radius: 999px; background-color: #7A1626; color: #FFFFFF; font-size: 15px; font-weight: 500">WhatsApp ons<span class="cv-arrow" aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #F5EFE2; color: #7A1626; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></a>
 </div>
-<div class="topline"><div class="container"><span>ITALIAANSE SMAKEN, PERSOONLIJK GESELECTEERD</span><span>NIX18 · WIJN UITSLUITEND 18+</span></div></div>
-<header class="header"><div class="container nav">
-  <a class="brand" href="#home"><img src="/assets/logo.png" alt="" onerror="this.style.display='none'"><span>CASA VINOLIO<small>Wijn · Olijfolie · Delicatessen</small></span></a>
-  <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">Menu</button>
-  <nav class="navlinks"><a href="#assortiment">Assortiment</a><a href="#juup">Over Juup</a><a href="#bestellen">Bestellen</a><a href="#contact">Contact</a></nav>
-  <a class="nav-cta" href="#contact">Neem contact op <span>↗</span></a>
-</div></header>
-<main>
-<section class="hero" id="home">
-  <div class="hero-image" role="img" aria-label="Italiaanse wijn, olijfolie en delicatessen"></div>
-  <div class="hero-shade"></div>
-  <div class="container hero-content"><div class="hero-copy">
-    <p class="eyebrow">CASA VINOLIO • TEXEL</p>
-    <h1>Een stukje Italië.<br><em>Bij jou op tafel.</em></h1>
-    <p class="hero-intro">Italiaanse wijn, goede olijfolie en delicatessen. Met zorg gekozen, zonder poespas.</p>
-    <a class="button light" href="#assortiment">Ontdek CASA VINOLIO <span>↗</span></a>
-  </div></div>
-  <div class="hero-bottom"><span>CURATED BY JUUP</span><span>SCROLL OM TE ONTDEKKEN ↓</span></div>
+</div>
+</header>
+
+<main style="flex: 1 0 auto">
+
+<div class="cv-page" data-page="home">
+
+<section class="cv-hero" data-track style="position: relative; min-height: 900px; overflow: hidden; background: #1F2410; color: #F5EFE2; display: flex; flex-direction: column">
+<div class="cv-hero-move" aria-hidden="true" style="position: absolute; top: -40px; left: -60px; right: -60px; bottom: -40px">
+<img class="cv-hero-zoom" src="assets/hero-pour.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 55%">
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(20,16,8,.5) 0%, rgba(20,16,8,.1) 36%, rgba(20,16,8,.82) 100%)"></div>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; max-width: 1360px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 40px">
+<div class="cv-hero-float" style="display: flex; justify-content: center">
+<img class="cv-hero-logo cv-fade" src="assets/logo-cream.png" alt="Casa Vinolio" style="width: 230px; aspect-ratio: 663 / 531; object-fit: contain; animation-delay: .25s">
+</div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 48px">
+<h1 class="cv-h1" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(56px, 8.2vw, 132px); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em">
+<span class="cv-mask"><span style="animation-delay: .35s">Vers van</span></span> <span class="cv-mask"><span style="animation-delay: .47s">de pers,</span></span><br>
+<span class="cv-mask"><span style="animation-delay: .6s; font-style: italic; color: #E6CD92">van Ostuni naar Texel.</span></span>
+</h1>
+<div class="cv-fade" style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 360px; animation-delay: 1s">
+<p style="margin: 0; font-size: 17px; color: #EDE7D6">Extra vergine olijfolie van eigen bomen in Puglia, met wijn en limoncello uit dezelfde streek.</p>
+<button class="cv-pill cv-pill-cream" data-go="assortiment" style="display: inline-flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 7px 0 24px; border-radius: 999px; background-color: #F5EFE2; color: #1F2410; font-size: 15px; font-weight: 500">Bekijk het assortiment<span class="cv-arrow" aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #7A1626; color: #F5EFE2; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></button>
+</div>
+</div>
+<div class="cv-hero-facts cv-fade" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid rgba(245,239,226,.35); padding-top: 20px; font-size: 15px; color: #EDE7D6; animation-delay: 1.2s">
+<span><strong style="font-weight: 600; color: #FFFFFF">Eigen oogst</strong> · olijfbomen bij Ostuni</span>
+<span><strong style="font-weight: 600; color: #FFFFFF">Olijfolie vanaf € 20</strong> · in handige blikken</span>
+<span><strong style="font-weight: 600; color: #FFFFFF">Texel &amp; Den Helder</strong> · persoonlijk contact</span>
+</div>
+</div>
+</div>
 </section>
-<section class="intro"><div class="container intro-grid">
-  <p class="eyebrow dark">BUON GUSTO</p><p>Het beste van Italië hoeft niet ingewikkeld te zijn. Een goede fles, een mooie olie en iets lekkers op tafel. Meer heb je soms niet nodig.</p>
-</div></section>
-<section class="section" id="assortiment"><div class="container">
-  <div class="section-heading"><div><p class="eyebrow dark">ONZE SELECTIE</p><h2>Wat vind je bij ons?</h2></div><p>Het aanbod wisselt. Vraag Juup naar de actuele selectie en beschikbaarheid.</p></div>
-  <div class="products">
-    <article class="product olive"><span class="product-index">01 / 03</span><div><h3>Olijfolie</h3><p>Vol karakter. Voor in de keuken én op tafel.</p><a href="#contact">Informeer naar het aanbod ↗</a></div></article>
-    <article class="product wine"><span class="product-index">02 / 03</span><div><h3>Italiaanse wijn</h3><p>Voor een diner, een goed gesprek of gewoon omdat het kan.</p><a href="#contact">Vraag naar de selectie ↗</a></div></article>
-    <article class="product food"><span class="product-index">03 / 03</span><div><h3>Delicatessen</h3><p>Kleine dingen die een tafel bijzonder maken.</p><a href="#contact">Ontdek de mogelijkheden ↗</a></div></article>
-  </div>
-</div></section>
-<section class="story" id="juup"><div class="container story-grid">
-  <div class="story-photo"><img src="/assets/juup.jpg" alt="Juup Biesboer" onerror="this.style.display='none'"></div>
-  <div class="story-copy"><p class="eyebrow dark">DE PERSOON ACHTER CASA VINOLIO</p><h2>Ciao, ik ben Juup.</h2><p>CASA VINOLIO is ontstaan vanuit mijn liefde voor Italië en alles wat daarbij hoort: mooie producten, lange avonden en goed eten.</p><p>Ik selecteer liever een paar producten waar ik echt achter sta dan een eindeloze lijst waar je doorheen moet zoeken. Heb je iets nodig voor een diner, borrel of cadeau? Stuur me gerust een bericht.</p><a class="underlink" href="#contact">Neem contact op met Juup ↗</a></div>
-</div></section>
-<section class="order section" id="bestellen"><div class="container order-grid"><div><p class="eyebrow">HOE HET WERKT</p><h2>Gewoon even<br><em>Juup appen.</em></h2></div><div><p>Laat weten waar je naar op zoek bent. Juup vertelt je wat er beschikbaar is, wat het kost en hoe je het kunt ontvangen.</p><a class="button light" href="https://wa.me/31682670111" target="_blank" rel="noopener noreferrer">Stuur een WhatsApp ↗</a><p class="order-small">Een bericht sturen is vrijblijvend.</p></div></div></section>
-<section class="section contact" id="contact"><div class="container contact-grid">
-  <div><p class="eyebrow dark">CONTACT</p><h2>Een vraag of<br>iets bestellen?</h2><p>Neem direct contact op met Juup. Geen formulieren, geen ingewikkelde stappen.</p></div>
-  <div class="contact-details"><a href="https://wa.me/31682670111" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>06 8267 0111 ↗</strong></a><a href="mailto:juupbiesboer@gmail.com"><span>E-mail</span><strong>juupbiesboer@gmail.com ↗</strong></a><div><span>Locatie</span><strong>Texel, Nederland</strong></div></div>
-</div></section>
-<section class="responsibility"><div class="container responsibility-inner"><div class="age-circle small">18+</div><p><strong>NIX18 — geen alcohol onder de 18.</strong><br>CASA VINOLIO verkoopt wijn uitsluitend aan volwassenen. Bij aankoop en aflevering gelden de wettelijke leeftijdscontrole-eisen. Geniet bewust.</p></div></section>
+
+<div aria-hidden="true" style="background: #7A1626; color: #F5EFE2; overflow: hidden; padding: 24px 0">
+<div class="cv-marquee" style="display: flex; align-items: center; width: max-content; gap: 40px; padding-left: 40px; white-space: nowrap; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 52px; line-height: 1">
+<span>Olio extra vergine</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Primitivo</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Negroamaro</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Susumaniello</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Verdeca</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Limoncello</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px">
+<span>Olio extra vergine</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Primitivo</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Negroamaro</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Susumaniello</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Verdeca</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px"><span>Limoncello</span><img src="assets/embleem-cream.png" alt="" style="width: 38px; height: 38px">
+</div>
+</div>
+
+<section style="background: #EDE5D2; padding: clamp(88px, 11vw, 150px) clamp(20px, 4vw, 56px); overflow: hidden">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px 104px">
+<div class="cv-tilt cv-clip" data-track style="flex: 1 1 380px; max-width: 540px; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 270px 270px 0 0">
+<img class="cv-tilt-img" src="assets/olijven.jpg" alt="Olijven aan een tak van een van de eigen olijfbomen" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div class="cv-reveal" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #7A1626"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #5C7A2A"></span>Nieuwe oogst 2026</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(48px, 6vw, 96px); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em">Echte, verse <span style="font-style: italic; color: #7A1626">extra vergine.</span></h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3F4430">Van onze eigen olijfbomen bij Ostuni, geperst bij de olijfperserij in de buurt. We leveren de olie in handige blikken.</p>
+</div>
+<div role="group" aria-label="Kies je blik olijfolie" style="display: flex; flex-direction: column; border-top: 1px solid rgba(31,36,16,.25); margin-top: 6px">
+<div class="cv-if" data-list="oilRows"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 8px">
+<span style="font-size: 16px; color: #3F4430">Olijfolie op je lijst: <strong style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 26px; font-weight: 500; color: #1F2410"><span data-bind="oilTotal">€ 0,-</span></strong></span>
+<button class="cv-pill cv-pill-wine" data-go="contact" style="display: inline-flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 7px 0 24px; border-radius: 999px; background-color: #7A1626; color: #FFFFFF; font-size: 15px; font-weight: 500">Naar mijn lijst<span class="cv-arrow" aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #F5EFE2; color: #7A1626; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5B5F48">De oogst is dit jaar waarschijnlijk kleiner. Laat het dus op tijd weten.</p>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(88px, 11vw, 150px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; padding-bottom: 36px">
+<h2 class="cv-reveal" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 5.4vw, 84px); font-weight: 400; line-height: 1; letter-spacing: -0.02em">Iets lekkers <span style="font-style: italic; color: #7A1626">voor erbij?</span></h2>
+<p style="margin: 0; max-width: 400px; color: #4A4F38">Wijn en limoncello uit Puglia. Een doos van je favoriete Pugliese wijn nemen we graag voor je mee.</p>
+</div>
+<div style="border-top: 1px solid rgba(31,36,16,.25)">
+<button class="cv-row" data-go="assortiment" data-track style="position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 30px 0; border-bottom: 1px solid rgba(31,36,16,.25)">
+<img class="cv-row-img" src="assets/rose.jpg" alt="">
+<span style="display: flex; align-items: baseline; gap: 28px"><span style="font-size: 14px; font-weight: 500; color: #5B5F48">01</span><span class="cv-row-title" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(56px, 8.4vw, 136px); font-weight: 400; font-style: italic; line-height: 0.95; letter-spacing: -0.02em">Vino</span></span>
+<span style="display: flex; align-items: center; gap: 28px; max-width: 480px">
+<span style="font-size: 17px; color: #3F4430"><strong style="font-weight: 600">Vijf wijnen uit Puglia.</strong> Primitivo, Negroamaro, Susumaniello, Verdeca en Negroamaro rosé.</span>
+<span class="cv-row-arrow" aria-hidden="true" style="flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; border: 1px solid #7A1626; color: #7A1626; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span>
+</span>
+</button>
+<button class="cv-row" data-go="assortiment" data-track style="position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 30px 0; border-bottom: 1px solid rgba(31,36,16,.25)">
+<img class="cv-row-img" src="assets/proosten.jpg" alt="">
+<span style="display: flex; align-items: baseline; gap: 28px"><span style="font-size: 14px; font-weight: 500; color: #5B5F48">02</span><span class="cv-row-title" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(56px, 8.4vw, 136px); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em">Limoncello</span></span>
+<span style="display: flex; align-items: center; gap: 28px; max-width: 480px">
+<span style="font-size: 17px; color: #3F4430"><strong style="font-weight: 600">Limoncello uit Puglia.</strong> Koel geschonken, na een goed diner.</span>
+<span class="cv-row-arrow" aria-hidden="true" style="flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; border: 1px solid #7A1626; color: #7A1626; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span>
+</span>
+</button>
+</div>
+</div>
+</section>
+
+<section style="background: #1F2410; color: #F5EFE2; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="cv-tilt" data-track style="flex: 1 1 520px; min-height: 640px; position: relative; overflow: hidden">
+<div class="cv-par" style="position: absolute; top: -10%; left: 0; right: 0; bottom: -10%">
+<img class="cv-tilt-img" src="assets/ostuni.jpg" alt="Het witte stadje Ostuni in Puglia" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%">
+</div>
+<span style="position: absolute; left: 24px; bottom: 20px; font-size: 13px; letter-spacing: 0.08em; color: #FFFFFF">Ostuni, Puglia</span>
+</div>
+<div class="cv-reveal" style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; padding: clamp(56px, 7vw, 112px) clamp(20px, 5vw, 88px); display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #E6CD92">Da Ostuni a Texel</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 5vw, 80px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; text-wrap: balance">Goede olie is <span style="font-style: italic; color: #E6CD92">niet vanzelfsprekend.</span></h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #D9D8C6">Onze olijfbomen staan bij Villa Gufo, het huis van de familie vlak bij Ostuni. Hitte, droogte en de bomenziekte Xylella maken elke oogst spannend. Daarom is het moment waarop de verse, groene olie van de pers komt elk jaar weer bijzonder.</p>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #D9D8C6">Een deel van die olie gaat mee naar Texel en Den Helder, voor familie, vrienden en inmiddels heel wat vaste liefhebbers.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; padding-top: 4px">
+<button class="cv-ul" data-go="verhaal" style="padding: 12px 0; font-size: 15px; font-weight: 500; color: #E6CD92">Lees het verhaal</button>
+<a class="cv-ul" href="https://www.villagufo.com/" target="_blank" rel="noopener" style="padding: 12px 0; font-size: 15px; font-weight: 500; color: #F5EFE2">Bekijk Villa Gufo</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cv-gallery-wrap" aria-label="Sfeerbeelden uit Villa Gufo" style="padding: clamp(72px, 9vw, 120px) 0; overflow: hidden">
+<div style="max-width: 1360px; margin: 0 auto clamp(32px, 4vw, 48px); padding: 0 clamp(20px, 4vw, 56px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
+<h2 class="cv-reveal" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(40px, 4.6vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -0.02em">La vita <span style="font-style: italic; color: #7A1626">pugliese</span></h2>
+<span style="font-size: 14px; color: #5B5F48">Villa Gufo, Ostuni</span>
+</div>
+<div class="cv-gallery" style="display: flex; width: max-content; gap: 20px; padding-left: 20px">
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/olijven.jpg" alt="Olijven aan de boom" style="display: block; height: 440px; width: 320px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 60px"><img class="cv-gimg" src="assets/spritz.jpg" alt="Spritz bij zonsondergang" style="display: block; height: 340px; width: 500px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/keramiek.jpg" alt="Pugliese keramiek" style="display: block; height: 440px; width: 300px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 40px"><img class="cv-gimg" src="assets/salumi.jpg" alt="Vleeswaren en kaas" style="display: block; height: 400px; width: 280px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/zonsondergang.jpg" alt="Zonsondergang boven de olijfgaarden" style="display: block; height: 360px; width: 560px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 70px"><img class="cv-gimg" src="assets/zwembad.jpg" alt="Zwembad tussen cactussen" style="display: block; height: 400px; width: 280px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/ontbijt.jpg" alt="Ontbijttafel" style="display: block; height: 440px; width: 300px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/olijven.jpg" alt="" style="display: block; height: 440px; width: 320px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 60px"><img class="cv-gimg" src="assets/spritz.jpg" alt="" style="display: block; height: 340px; width: 500px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/keramiek.jpg" alt="" style="display: block; height: 440px; width: 300px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 40px"><img class="cv-gimg" src="assets/salumi.jpg" alt="" style="display: block; height: 400px; width: 280px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/zonsondergang.jpg" alt="" style="display: block; height: 360px; width: 560px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden; margin-top: 70px"><img class="cv-gimg" src="assets/zwembad.jpg" alt="" style="display: block; height: 400px; width: 280px; object-fit: cover"></div>
+<div class="cv-gitem" style="overflow: hidden"><img class="cv-gimg" src="assets/ontbijt.jpg" alt="" style="display: block; height: 440px; width: 300px; object-fit: cover"></div>
+</div>
+</section>
+
+<section style="background: #EDE5D2; padding: clamp(88px, 11vw, 150px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div class="cv-reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 5.4vw, 84px); font-weight: 400; line-height: 1; letter-spacing: -0.02em">Zo werkt <span style="font-style: italic; color: #7A1626">bestellen</span></h2>
+<button class="cv-ul" data-go="bestellen" style="padding: 12px 0; font-size: 15px; font-weight: 500; color: #7A1626">Veelgestelde vragen</button>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 56px">
+<li class="cv-step cv-reveal" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgba(31,36,16,.25); padding-top: 26px">
+<span class="cv-num" aria-hidden="true" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 104px; line-height: 0.9">01</span>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1.15">Stel je lijst samen</h3>
+<p style="margin: 0; color: #4A4F38">Kies je blikken olijfolie, wijn of limoncello. Met + en − pas je het aantal aan.</p>
+</li>
+<li class="cv-step cv-reveal" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgba(31,36,16,.25); padding-top: 26px">
+<span class="cv-num" aria-hidden="true" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 104px; line-height: 0.9">02</span>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1.15">Verstuur je lijst</h3>
+<p style="margin: 0; color: #4A4F38">Met één klik staat je lijst, inclusief bedragen, klaar in WhatsApp. Mailen kan ook.</p>
+</li>
+<li class="cv-step cv-reveal" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgba(31,36,16,.25); padding-top: 26px">
+<span class="cv-num" aria-hidden="true" style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 104px; line-height: 0.9">03</span>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1.15">Samen rond maken</h3>
+<p style="margin: 0; color: #4A4F38">Je hoort wat er beschikbaar is en wanneer. Daarna spreken we af hoe je het ontvangt.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="cv-tilt" data-track style="position: relative; overflow: hidden; background: #1F2410; color: #F5EFE2; padding: clamp(130px, 15vw, 220px) clamp(20px, 4vw, 56px)">
+<div class="cv-par" aria-hidden="true" style="position: absolute; top: -12%; left: 0; right: 0; bottom: -12%">
+<img class="cv-tilt-img" src="assets/zonsondergang.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(20,16,8,.45)"></div>
+<div class="cv-reveal" style="position: relative; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<h2 class="cv-giant" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(72px, 12vw, 200px); font-weight: 400; font-style: italic; line-height: 0.9; letter-spacing: -0.03em">Buon appetito.</h2>
+<p style="margin: 0; max-width: 520px; font-size: 19px; color: #F3EEDF">Wil je dit jaar ook (weer) verse olie uit Puglia? Laat het gerust alvast weten.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<button class="cv-pill cv-pill-cream" data-go="assortiment" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 7px 0 28px; border-radius: 999px; background-color: #F5EFE2; color: #1F2410; font-size: 15px; font-weight: 500">Stel je lijst samen<span class="cv-arrow" aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #7A1626; color: #F5EFE2; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></button>
+<a class="cv-pill cv-pill-line" href="https://wa.me/31682670111?text=Hallo%20Casa%20Vinolio%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid #F5EFE2; font-size: 15px; font-weight: 500">Stel een vraag</a>
+</div>
+</div>
+</section>
+
+</div>
+
+<div class="cv-page" data-page="assortiment">
+<section class="cv-hero" data-track style="position: relative; overflow: hidden; background: #1F2410; color: #F5EFE2; padding: clamp(130px, 15vw, 220px) clamp(20px, 4vw, 56px) clamp(64px, 7vw, 96px)">
+<div class="cv-hero-move" aria-hidden="true" style="position: absolute; top: -40px; left: -60px; right: -60px; bottom: -40px">
+<img class="cv-hero-zoom" src="assets/proosten.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(20,16,8,.25), rgba(20,16,8,.82))"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<h1 class="cv-h1" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(60px, 9vw, 150px); font-weight: 400; line-height: 0.95; letter-spacing: -0.03em"><span class="cv-mask"><span style="animation-delay: .1s">Het</span></span> <span class="cv-mask"><span style="animation-delay: .22s; font-style: italic; color: #E6CD92">assortiment</span></span></h1>
+<p class="cv-fade" style="margin: 0; max-width: 420px; font-size: 18px; color: #EDE7D6; animation-delay: .6s">Kies wat je wilt met + en −. Alles komt op je lijst, die je met één klik verstuurt.</p>
+</div>
+</section>
+
+<section style="padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 104px">
+<div class="cv-tilt cv-clip" data-track style="flex: 1 1 360px; max-width: 500px; overflow: hidden; aspect-ratio: 4 / 5">
+<img class="cv-tilt-img" src="assets/olijven.jpg" alt="Olijven aan een tak van een van de eigen olijfbomen" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #7A1626">01 · Olio · oogst 2026</span>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(52px, 6.4vw, 104px); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em">Extra vergine <span style="font-style: italic; color: #7A1626">olijfolie</span></h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3F4430">Van eigen bomen bij Ostuni, vers geperst bij de olijfperserij in de buurt. In blik: beschermd tegen licht en makkelijk mee te nemen.</p>
+<div role="group" aria-label="Kies je blik olijfolie" style="display: flex; flex-direction: column; border-top: 1px solid rgba(31,36,16,.25); margin-top: 8px">
+<div class="cv-if" data-list="oilRows"></div>
+</div>
+<span style="font-size: 16px; color: #3F4430">Olijfolie op je lijst: <strong style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 26px; font-weight: 500; color: #1F2410"><span data-bind="oilTotal">€ 0,-</span></strong></span>
+</div>
+</div>
+</section>
+
+<section style="background: #EDE5D2; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap-reverse; align-items: flex-start; gap: 56px 104px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #7A1626">02 · Vino</span>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(52px, 6.4vw, 104px); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em">Vijf wijnen <span style="font-style: italic; color: #7A1626">uit Puglia</span></h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3F4430">Een doos van je favoriete Pugliese wijn nemen we graag voor je mee. De prijs hoor je bij je bestelling. Alleen voor 18+.</p>
+<div role="group" aria-label="Kies je wijn" style="display: flex; flex-direction: column; border-top: 1px solid rgba(31,36,16,.25); margin-top: 8px">
+<div class="cv-if" data-list="wineRows"></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B5F48">Aantal = aantal dozen. Losse flessen? Zet het in je bericht.</p>
+</div>
+<div class="cv-tilt cv-clip" data-track style="flex: 1 1 360px; max-width: 500px; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 250px 250px 0 0; margin-left: auto">
+<img class="cv-tilt-img" src="assets/rose.jpg" alt="Een glas rosé aan het zwembad" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(72px, 9vw, 120px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px 104px">
+<div class="cv-tilt cv-clip" data-track style="flex: 1 1 360px; max-width: 500px; overflow: hidden; aspect-ratio: 5 / 4">
+<img class="cv-tilt-img" src="assets/proosten.jpg" alt="Proosten op het terras" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #7A1626">03 · Limoncello</span>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(52px, 6.4vw, 104px); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em">Limoncello</h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3F4430">Uit Puglia, voor na een goed diner. De prijs hoor je bij je bestelling. Alleen voor 18+.</p>
+<div class="cv-if" data-list="lcRows"></div>
+</div>
+</div>
+
+<div class="cv-reveal" style="border-top: 1px solid rgba(31,36,16,.25); padding-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+<p style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1">Iets anders uit Puglia? <span style="font-style: italic; color: #7A1626">Vraag het gerust.</span></p>
+<p style="margin: 0; color: #4A4F38">Zet het op je lijst en beschrijf in je bericht wat je zoekt.</p>
+</div>
+<button class="cv-pill cv-anders" data-action="anders" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; border-radius: 999px; border: 1px solid #7A1626;  font-size: 15px; font-weight: 500"><span data-bind="andersLabel">+ Op mijn lijst</span></button>
+</div>
+</div>
+</section>
+</div>
+
+<div class="cv-page" data-page="verhaal">
+<section class="cv-hero" data-track style="position: relative; min-height: 760px; overflow: hidden; background: #1F2410; color: #F5EFE2; display: flex; align-items: flex-end; padding: 0 clamp(20px, 4vw, 56px) clamp(56px, 6vw, 88px)">
+<div class="cv-hero-move" aria-hidden="true" style="position: absolute; top: -40px; left: -60px; right: -60px; bottom: -40px">
+<img class="cv-hero-zoom" src="assets/ostuni.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%">
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(20,16,8,.1) 30%, rgba(20,16,8,.8) 100%)"></div>
+<div style="position: relative; width: 100%; max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<h1 class="cv-h1" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(60px, 9vw, 150px); font-weight: 400; line-height: 0.95; letter-spacing: -0.03em"><span class="cv-mask"><span style="animation-delay: .1s">Da Ostuni</span></span><br><span class="cv-mask"><span style="animation-delay: .22s; font-style: italic; color: #E6CD92">a Texel</span></span></h1>
+<span class="cv-fade" style="font-size: 14px; letter-spacing: 0.08em; color: #EDE7D6; animation-delay: .6s">Ostuni, Puglia</span>
+</div>
+</section>
+
+<section style="padding: clamp(88px, 11vw, 160px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px 112px">
+<div class="cv-tilt cv-clip" data-track style="flex: 1 1 360px; max-width: 500px; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 250px 250px 0 0">
+<img class="cv-tilt-img" src="assets/juup.jpg" alt="Juup aan tafel" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 76% 32%">
+</div>
+<div class="cv-reveal" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 19px; color: #3F4430">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #7A1626">Ciao, ik ben Juup</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 5vw, 80px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; color: #1F2410">Italië zit <span style="font-style: italic; color: #7A1626">in de familie.</span></h2>
+<p style="margin: 0">Mijn vader runt Villa Gufo, een huis vlak bij het witte stadje Ostuni in Puglia. Rondom staan onze eigen olijfbomen. Elk najaar plukken we de olijven en laten we ze persen bij de olijfperserij in de buurt.</p>
+<p style="margin: 0">Een deel van die verse, groene olie neem ik mee naar Texel en Den Helder, voor familie, vrienden en inmiddels heel wat vaste liefhebbers. Wijn en limoncello uit de streek neem ik er graag bij.</p>
+<p style="margin: 0">Ieder jaar wordt het wat spannender. Hitte, droogte en de bomenziekte Xylella maken het de olijfbomen steeds moeilijker. Goede olijfolie lijkt vanzelfsprekend, maar dat is het allang niet meer.</p>
+<span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 42px; line-height: 1; color: #1F2410">Saluti, Juup</span>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 clamp(20px, 4vw, 56px) clamp(88px, 11vw, 160px)">
+<div style="max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; align-items: start">
+<div class="cv-tilt cv-reveal" data-track style="overflow: hidden; aspect-ratio: 4 / 5"><img class="cv-tilt-img" src="assets/olijven.jpg" alt="Olijven aan de boom" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cv-tilt cv-reveal" data-track style="overflow: hidden; aspect-ratio: 4 / 5; margin-top: 80px"><img class="cv-tilt-img" src="assets/uitzicht.jpg" alt="Uitzicht over de olijfgaarden" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="cv-tilt cv-reveal" data-track style="overflow: hidden; aspect-ratio: 4 / 5; margin-top: 30px"><img class="cv-tilt-img" src="assets/keramiek.jpg" alt="Pugliese keramiek" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+</div>
+</section>
+
+<section style="background: #1F2410; color: #F5EFE2; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 56px)">
+<div class="cv-reveal" style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<p style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(34px, 3.8vw, 56px); line-height: 1.05">Logeren waar het <span style="font-style: italic; color: #E6CD92">begint?</span></p>
+<p style="margin: 0; color: #D9D8C6">Villa Gufo is een boutique B&amp;B met zes kamers, een zwembad en uitzicht over de olijfgaarden bij Ostuni.</p>
+</div>
+<a class="cv-pill cv-pill-cream" href="https://www.villagufo.com/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 7px 0 28px; border-radius: 999px; background-color: #F5EFE2; color: #1F2410; font-size: 15px; font-weight: 500">Bekijk Villa Gufo<span class="cv-arrow" aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #7A1626; color: #F5EFE2; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></a>
+</div>
+</section>
+</div>
+
+<div class="cv-page" data-page="bestellen">
+<section style="padding: clamp(88px, 11vw, 160px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 96px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<h1 class="cv-h1" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(60px, 9vw, 150px); font-weight: 400; line-height: 0.95; letter-spacing: -0.03em"><span class="cv-mask"><span style="animation-delay: .1s">Zo werkt</span></span><br><span class="cv-mask"><span style="animation-delay: .22s; font-style: italic; color: #7A1626">bestellen</span></span></h1>
+<p class="cv-fade" style="margin: 0; max-width: 400px; font-size: 18px; color: #3F4430; animation-delay: .5s">Persoonlijk en eenvoudig, altijd in overleg.</p>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px)">
+<ol style="max-width: 1360px; margin: 0 auto; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(31,36,16,.25)">
+<li class="cv-step cv-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 56px; padding: 36px 0; border-bottom: 1px solid rgba(31,36,16,.25)">
+<span class="cv-num" aria-hidden="true" style="flex: 0 0 180px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 128px; line-height: 0.85">01</span>
+<h2 style="margin: 0; flex: 1 1 280px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(32px, 3.4vw, 50px); font-weight: 400; line-height: 1.05">Stel je lijst samen</h2>
+<p style="margin: 0; flex: 1 1 340px; font-size: 18px; color: #3F4430">Kies in het assortiment je blikken olijfolie, wijn of limoncello. Staat iets er niet tussen? Kies 'Iets anders'.</p>
+</li>
+<li class="cv-step cv-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 56px; padding: 36px 0; border-bottom: 1px solid rgba(31,36,16,.25)">
+<span class="cv-num" aria-hidden="true" style="flex: 0 0 180px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 128px; line-height: 0.85">02</span>
+<h2 style="margin: 0; flex: 1 1 280px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(32px, 3.4vw, 50px); font-weight: 400; line-height: 1.05">Verstuur je lijst</h2>
+<p style="margin: 0; flex: 1 1 340px; font-size: 18px; color: #3F4430">Je lijst staat met één klik klaar in WhatsApp, inclusief de bedragen voor de olie. We stemmen beschikbaarheid en prijzen met je af.</p>
+</li>
+<li class="cv-step cv-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 56px; padding: 36px 0; border-bottom: 1px solid rgba(31,36,16,.25)">
+<span class="cv-num" aria-hidden="true" style="flex: 0 0 180px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 128px; line-height: 0.85">03</span>
+<h2 style="margin: 0; flex: 1 1 280px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(32px, 3.4vw, 50px); font-weight: 400; line-height: 1.05">Samen rond maken</h2>
+<p style="margin: 0; flex: 1 1 340px; font-size: 18px; color: #3F4430">Na persoonlijk overleg spreken we af wat je bestelt en hoe je het ontvangt, op Texel of in Den Helder.</p>
+</li>
+</ol>
+</section>
+
+<section style="background: #EDE5D2; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 112px">
+<h2 class="cv-reveal" style="margin: 0; flex: 1 1 320px; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 5vw, 80px); font-weight: 400; line-height: 1; letter-spacing: -0.02em">Goed om <span style="font-style: italic; color: #7A1626">te weten</span></h2>
+<div style="flex: 2 1 520px; min-width: 0; border-top: 1px solid rgba(31,36,16,.25)">
+<details class="cv-faq" style="border-bottom: 1px solid rgba(31,36,16,.25)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 28px; line-height: 1.2">Wat kost de olijfolie?<span class="cv-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 300; color: #7A1626">+</span></summary>
+<div style="margin: 0 0 28px; max-width: 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-size: 17px; color: #3F4430">
+<span>Blik 0,5 liter</span><strong style="font-weight: 600; text-align: right">€ 20,-</strong>
+<span>Blik 1 liter</span><strong style="font-weight: 600; text-align: right">€ 30,-</strong>
+<span>Blik 2 liter</span><strong style="font-weight: 600; text-align: right">€ 55,-</strong>
+<span>Blik 3 liter</span><strong style="font-weight: 600; text-align: right">€ 75,-</strong>
+</div>
+</details>
+<details class="cv-faq" style="border-bottom: 1px solid rgba(31,36,16,.25)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 28px; line-height: 1.2">En wijn en limoncello?<span class="cv-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 300; color: #7A1626">+</span></summary>
+<p style="margin: 0 0 28px; max-width: 640px; font-size: 17px; color: #3F4430">Die nemen we op bestelling voor je mee uit Puglia. Er zijn vijf wijnen: Primitivo, Negroamaro en Susumaniello (rood), Verdeca (wit) en Negroamaro (rosé). De prijs hoor je bij je bestelling.</p>
+</details>
+<details class="cv-faq" style="border-bottom: 1px solid rgba(31,36,16,.25)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 28px; line-height: 1.2">Hoe krijg ik mijn bestelling?<span class="cv-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 300; color: #7A1626">+</span></summary>
+<p style="margin: 0 0 28px; max-width: 640px; font-size: 17px; color: #3F4430">De olie gaat mee naar Texel en Den Helder. Hoe je het ontvangt, spreken we samen af.</p>
+</details>
+<details class="cv-faq" style="border-bottom: 1px solid rgba(31,36,16,.25)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 28px; line-height: 1.2">Waarom moet ik op tijd zijn?<span class="cv-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 300; color: #7A1626">+</span></summary>
+<p style="margin: 0 0 28px; max-width: 640px; font-size: 17px; color: #3F4430">De olie komt van één oogst per jaar, van onze eigen bomen. Dit jaar wordt de oogst waarschijnlijk kleiner. Laat je belangstelling dus gerust alvast weten.</p>
+</details>
+<details class="cv-faq" style="border-bottom: 1px solid rgba(31,36,16,.25)">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 28px; line-height: 1.2">Mag ik wijn of limoncello bestellen?<span class="cv-plus" aria-hidden="true" style="flex: 0 0 auto; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 300; color: #7A1626">+</span></summary>
+<p style="margin: 0 0 28px; max-width: 640px; font-size: 17px; color: #3F4430">Als je 18 jaar of ouder bent. Bij de overdracht kan om een legitimatiebewijs worden gevraagd. NIX18: geen alcohol onder de 18.</p>
+</details>
+</div>
+</div>
+</section>
+</div>
+
+<div class="cv-page" data-page="contact">
+<section style="padding: clamp(88px, 11vw, 150px) clamp(20px, 4vw, 56px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 64px 112px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h1 class="cv-h1" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(56px, 7.4vw, 124px); font-weight: 400; line-height: 0.95; letter-spacing: -0.03em"><span class="cv-mask"><span style="animation-delay: .1s">Jouw</span></span> <span class="cv-mask"><span style="animation-delay: .22s; font-style: italic; color: #7A1626">lijst</span></span></h1>
+<p class="cv-fade" style="margin: 0; max-width: 460px; font-size: 18px; color: #3F4430; animation-delay: .5s">Controleer je lijst, vul je naam in en verstuur. Je krijgt persoonlijk antwoord.</p>
+<div class="cv-fade" style="display: flex; flex-direction: column; animation-delay: .65s">
+<a class="cv-ul" href="https://wa.me/31682670111?text=Hallo%20Casa%20Vinolio%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" style="align-self: flex-start; display: flex; flex-direction: column; padding: 12px 0"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7A1626">WhatsApp</span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15">06 8267 0111</span></a>
+<a class="cv-ul" href="mailto:juupbiesboer@gmail.com?subject=Vraag%20over%20Casa%20Vinolio" style="align-self: flex-start; display: flex; flex-direction: column; padding: 12px 0"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7A1626">E-mail</span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; overflow-wrap: anywhere">juupbiesboer@gmail.com</span></a>
+<div style="display: flex; flex-direction: column; padding: 12px 0"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #7A1626">Waar</span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15">Texel &amp; Den Helder</span></div>
+</div>
+</div>
+
+<div class="cv-fade" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px; animation-delay: .4s">
+<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(31,36,16,.25)">
+<div class="cv-if" data-if="noList">
+<div style="padding: 28px 0; border-bottom: 1px solid rgba(31,36,16,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<span style="font-size: 17px; color: #4A4F38">Je lijst is nog leeg.</span>
+<button class="cv-ul" data-go="assortiment" style="padding: 10px 0; font-size: 15px; font-weight: 500; color: #7A1626">Kies uit het assortiment</button>
+</div>
+</div>
+<div class="cv-if" data-list="chosenItems"></div>
+<div class="cv-if" data-if="hasOilTotal">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 0">
+<span style="font-size: 15px; color: #5B5F48">Totaal olijfolie<span style="display: block; font-size: 13px">Wijn en limoncello: prijs volgt</span></span>
+<strong style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 34px; font-weight: 500"><span data-bind="oilTotal">€ 0,-</span></strong>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="naam" style="font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5B5F48">Je naam</label>
+<input class="cv-field" id="naam" name="naam" autocomplete="name" maxlength="100" style="width: 100%; box-sizing: border-box; min-height: 56px; padding: 10px 0; border-radius: 0; color: #1F2410; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 26px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="wensen" style="font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5B5F48">Opmerking of vraag</label>
+<textarea class="cv-field" id="wensen" name="wensen" maxlength="1600" style="width: 100%; box-sizing: border-box; min-height: 110px; padding: 10px 0; border-radius: 0; color: #1F2410; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 24px; line-height: 1.35; resize: vertical"></textarea>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<a class="cv-pill cv-pill-wine" href="https://wa.me/31682670111" data-href="wa" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 8px 0 30px; border-radius: 999px; background-color: #7A1626; color: #FFFFFF; font-size: 15px; font-weight: 500">Verstuur via WhatsApp<span class="cv-arrow" aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #F5EFE2; color: #7A1626; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></span></a>
+<a class="cv-ul" href="mailto:juupbiesboer@gmail.com" data-href="mail" style="padding: 14px 0; font-size: 15px; font-weight: 500; color: #7A1626">Of verstuur per e-mail</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B5F48">Je bericht wordt niet via deze website opgeslagen of verstuurd; WhatsApp of je mailprogramma opent met je tekst.</p>
+</div>
+</div>
+</section>
+</div>
+
 </main>
-<footer><div class="container foot"><div><strong>CASA VINOLIO</strong><p>Wijn · Olijfolie · Delicatessen</p></div><div><span>© 2026 CASA VINOLIO</span><span>Conceptwebsite — aanbod en inhoud onder voorbehoud</span></div></div></footer>
-<script src="/script.js"></script>
-</body></html>
+
+<footer style="background: #1F2410; color: #F5EFE2; padding: clamp(80px, 10vw, 128px) clamp(20px, 4vw, 56px) 40px; overflow: hidden">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 48px 80px">
+<img class="cv-reveal" src="assets/logo-cream.png" alt="Casa Vinolio" style="width: 240px; aspect-ratio: 663 / 531; object-fit: contain">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 88px">
+<div style="display: flex; flex-direction: column; align-items: flex-start">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #E6CD92; padding-bottom: 12px">Ontdek</div>
+<button class="cv-ul" data-go="assortiment" style="padding: 8px 0; font-size: 16px">Assortiment</button>
+<button class="cv-ul" data-go="verhaal" style="padding: 8px 0; font-size: 16px">Het verhaal</button>
+<button class="cv-ul" data-go="bestellen" style="padding: 8px 0; font-size: 16px">Bestellen &amp; vragen</button>
+<button class="cv-ul" data-go="contact" style="padding: 8px 0; font-size: 16px">Mijn lijst</button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #E6CD92; padding-bottom: 12px">Contact</div>
+<a class="cv-ul" href="https://wa.me/31682670111" target="_blank" rel="noopener" style="padding: 8px 0; font-size: 16px">WhatsApp 06 8267 0111</a>
+<a class="cv-ul" href="mailto:juupbiesboer@gmail.com" style="padding: 8px 0; font-size: 16px">juupbiesboer@gmail.com</a>
+<span style="padding: 8px 0; font-size: 16px">Texel &amp; Den Helder</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #E6CD92; padding-bottom: 12px">Familie</div>
+<a class="cv-ul" href="https://www.villagufo.com/" target="_blank" rel="noopener" style="padding: 8px 0; font-size: 16px">Villa Gufo, Ostuni</a>
+</div>
+</div>
+</div>
+<p class="cv-reveal" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(44px, 7vw, 120px); line-height: 0.95; letter-spacing: -0.03em">Vers van de pers, <span style="font-style: italic; color: #E6CD92">van Ostuni naar Texel.</span></p>
+<div style="border-top: 1px solid rgba(245,239,226,.2); padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 14px; color: #C9C8B4">
+<span>© 2026 Casa Vinolio</span>
+<span>Sfeerfoto's: Villa Gufo, Ostuni</span>
+</div>
+</div>
+</footer>
+
+<div class="cv-nix" style="background: #7A1626; color: #F5EFE2; padding: 14px clamp(20px, 4vw, 56px); font-size: 14px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #F5EFE2; font-size: 12px; font-weight: 600">18+</span>
+<span><strong style="font-weight: 600">NIX18:</strong> geen alcohol onder de 18. Wijn en limoncello verkopen we uitsluitend aan volwassenen. Geniet bewust.</span>
+</div>
+</div>
+
+<div class="cv-if" data-if="hasList">
+<div class="cv-listbar" role="region" aria-label="Mijn lijst" style="position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 0); z-index: 35; display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 18px; border-radius: 999px; background: #1F2410; color: #F5EFE2; box-shadow: 0 24px 60px rgba(20,16,8,.35); max-width: calc(100vw - 32px); box-sizing: border-box">
+<span style="min-width: 32px; height: 32px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #E6CD92; color: #1F2410; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600"><span data-bind="listCount">0</span></span>
+<span class="cv-listbar-chips" style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 560px">
+<div class="cv-if" data-list="chosenItems"></div>
+</span>
+<div class="cv-if" data-if="hasOilTotal">
+<strong style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 22px; font-weight: 500; white-space: nowrap"><span data-bind="oilTotal">€ 0,-</span></strong>
+</div>
+<span style="flex: 1"></span>
+<button class="cv-ul" data-go="contact" style="padding: 10px 4px; font-size: 15px; font-weight: 500; color: #E6CD92; white-space: nowrap">Bekijk</button>
+<a class="cv-pill cv-pill-cream" href="https://wa.me/31682670111" data-href="wa" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background-color: #F5EFE2; color: #1F2410; font-size: 15px; font-weight: 500; white-space: nowrap">Versturen</a>
+</div>
+</div>
+
+<div class="cv-if" data-if="noList">
+<div class="cv-mobilebar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(245,239,226,.96); backdrop-filter: blur(10px); border-top: 1px solid rgba(31,36,16,.12)">
+<button class="cv-pill cv-pill-wine" data-go="assortiment" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; background-color: #7A1626; color: #FFFFFF; font-size: 15px; font-weight: 500">Stel je lijst samen</button>
+</div>
+</div>
+
+<div class="cv-if" data-if="showGate">
+<div role="dialog" aria-modal="true" aria-labelledby="cv-gate-title" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 24px; color: #F5EFE2; background: #1F2410">
+<img class="cv-hero-zoom" src="assets/zonsondergang.jpg" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(20,16,8,.6)"></div>
+<div style="position: relative; width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<img class="cv-fade" src="assets/logo-cream.png" alt="Casa Vinolio" style="width: 210px; aspect-ratio: 663 / 531; object-fit: contain">
+<h2 id="cv-gate-title" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: clamp(40px, 5vw, 64px); font-weight: 400; line-height: 1">Ben je 18 jaar <span style="font-style: italic; color: #E6CD92">of ouder?</span></h2>
+<p style="margin: 0; font-size: 17px; color: #EDE7D6">Casa Vinolio biedt ook wijn en limoncello aan. Daarom vragen we je leeftijd voordat je verdergaat.</p>
+<div class="cv-if" data-if="gateDenied">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #F2B8B8">Je kunt deze website niet bekijken zolang je jonger bent dan 18.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px">
+<button class="cv-pill cv-pill-cream" data-gate="yes" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 999px; background-color: #F5EFE2; color: #1F2410; font-size: 15px; font-weight: 500">Ja, ik ben 18 of ouder</button>
+<button class="cv-pill cv-pill-line" data-gate="no" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 999px; border: 1px solid #F5EFE2; font-size: 15px; font-weight: 500">Nee, ik ben jonger</button>
+</div>
+<p style="margin: 0; font-size: 13px; color: #D9D8C6">NIX18: geen alcohol onder de 18.</p>
+</div>
+</div>
+</div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

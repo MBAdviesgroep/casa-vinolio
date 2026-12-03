@@ -1,24 +1,19 @@
 # CASA VINOLIO
 
-Conceptwebsite voor CASA VINOLIO van Juup Biesboer.
+Website van Casa Vinolio: extra vergine olijfolie van eigen bomen bij Ostuni (Puglia), met wijn en limoncello uit dezelfde streek. Op bestelling op Texel en in Den Helder.
 
 ## Opbouw
 
-- `index.html` — homepage, assortiment, over Juup, contact en 18+-leeftijdscontrole.
-- `assets/hero.jpg` — grote homepage-foto (nog toevoegen).
-- `assets/juup.jpg` — portretfoto van Juup (nog toevoegen).
-- `assets/logo.png` — officiële CASA VINOLIO-logo (nog toevoegen).
+- `index.html` – alle pagina's (Home, Assortiment, Het verhaal, Bestellen, Contact) in één bestand; navigatie via `#assortiment`, `#verhaal`, enz.
+- `styles.css` – vormgeving en animaties.
+- `script.js` – bestellijst (aantallen, totaal olijfolie, WhatsApp/e-mailbericht), 18+-vraag en tabbladen.
+- `assets/` – logo's en foto's.
 
-De site gebruikt geen buildproces, server of database. **Vercel** kan deze repository rechtstreeks als statische website publiceren met Framework Preset **Other** en Output Directory `.`.
+Prijzen en producten staan bovenin `script.js` (lijst `PRODUCTS`).
 
-## Status
+Statische site zonder buildstap. Vercel: Framework Preset **Other**, Output Directory `.`.
 
-**Concept. Nog niet gepubliceerd.** Afbeeldingen zijn nog niet naar GitHub geüpload; voeg de drie bestanden uit het meegeleverde mediapakket toe onder `assets/` voordat je Vercel koppelt. Producten, beschikbaarheid en juridische teksten moeten vóór commerciële ingebruikname worden gecontroleerd.
+## Let op
 
-## Leeftijdscontrole
-
-Er is een 18+-toegangsvraag in JavaScript en een zichtbare NIX18-tekstuele verwijzing. Dit is geen identiteits- of leeftijdsverificatie; bij verkoop en aflevering van alcohol gelden aanvullende wettelijke verplichtingen. Vervang de gestileerde tekstbadge desgewenst door officieel NIX18-materiaal volgens de gebruiksvoorwaarden.
-
-## Werkwijze
-
-Wijzigingen via GitHub worden na het koppelen aan Vercel automatisch zichtbaar in de testomgeving.
+- Sfeerfoto's komen van Villa Gufo, Ostuni. Controleer het gebruiksrecht.
+- De 18+-vraag is geen leeftijdsverificatie; bij verkoop en overdracht van alcohol gelden aanvullende wettelijke eisen.
